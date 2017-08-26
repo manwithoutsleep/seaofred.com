@@ -1,0 +1,1 @@
+<table cellpadding="0" cellspacing="0" class="Copyright"><tr><td>All content &copy; 2003 - <?php echo date("Y"); ?> Sea Of Red</td></tr></table>
