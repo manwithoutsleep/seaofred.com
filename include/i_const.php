@@ -1,37 +1,41 @@
 <?php
 
-    DIM dCurrentDate, qCurrentDate, dCurrentDateOnly, dCurrentTimeOnly
-    DIM sScriptName
-    DIM errorList
-    DIM sPageTitle
-    DIM nextPage
+// FileSystemObject Constants
+define("ForReading", 1);
+define("ForWriting", 2);
+define("ForAppending", 8);
 
+// Email server variables
+define("sMailerHost", "mail.seaofred.com");
+// define("sMailerUsername", "brad@seaofred.com"); // commented out as in original
+// define("sMailerPassword", "~ready4LUV"); // commented out as in original
+define("sMassMailerHost", "mail.seaofred.com");
 
-    REM ******************************************************
-    REM -- FileSystemObject Constants
+// Email addresses
+define("sDeveloperEmail", "bradharris@mchsi.com");
+define("sMailAdEmail", "brad@SeaOfRed.com");
 
-    CONST ForReading   = 1
-    CONST ForWriting   = 2
-    CONST ForAppending = 8
+// Current date and time variables
+$dCurrentDate = new DateTime();
+$qCurrentDate = $dCurrentDate->format('Y-m-d H:i:s'); // assuming this is the SQL string format
 
+// Get just the date (no time)
+$dCurrentDateOnly = clone $dCurrentDate;
+$dCurrentDateOnly->setTime(0, 0);
 
-    REM -- email server variables
-    CONST sMailerHost     = "mail.seaofred.com"
-'    CONST sMailerUsername = "brad@seaofred.com"
-'    CONST sMailerPassword = "~ready4LUV"
-    CONST sMassMailerHost = "mail.seaofred.com"
+// Get just the time (no date)
+$dCurrentTimeOnly = $dCurrentDate->format('H:i:s');
 
-    REM -- email addresses
-    CONST sDeveloperEmail = "bradharris@mchsi.com"
-    CONST sMailAdEmail    = "brad@SeaOfRed.com"
+// Script name (lowercased)
+$sScriptName = strtolower($_SERVER['SCRIPT_NAME']);
 
-    dCurrentDate = Now()
-    qCurrentDate = sqlStr(dCurrentDate)
-    dCurrentDateOnly = cDate(fix(dCurrentDate))
-    dCurrentTimeOnly = cDate(dCurrentDate - dCurrentDateOnly)
+// Error list
+$errorList = new SimpleList(); // Assuming SimpleList is a PHP class
 
-    sScriptName = lCase(Request.ServerVariables("SCRIPT_NAME"))
-
-    errorList = New SimpleList
+// Sample output for testing
+echo "Current Date: " . $dCurrentDate->format('Y-m-d H:i:s') . "\n";
+echo "Current Date Only: " . $dCurrentDateOnly->format('Y-m-d') . "\n";
+echo "Current Time Only: " . $dCurrentTimeOnly . "\n";
+echo "Script Name: " . $sScriptName . "\n";
 
 ?>

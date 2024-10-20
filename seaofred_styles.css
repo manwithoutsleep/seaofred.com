@@ -36,6 +36,24 @@ dd {
   text-align: left;
 }
 
+.FitText {
+  max-width: 720px;
+  margin: 8px auto;
+}
+
+.FlyerThumbnailGrid {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.FlyerThumbnail {
+  text-align: center;
+  margin: 5px;
+}
+
 .Links a {
   color: #ff0000;
   font-weight: bold;
@@ -71,6 +89,34 @@ dd {
 .TableHomePage td {
 }
 
+.HomeLogo {
+  display: block;
+  margin: 5px auto;
+  width: 550px;
+}
+
+.HomeNav {
+  align-items: flex-start;
+  border-color: #bdc0c1;
+  border-width: 2px;
+  border-style: solid;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 auto;
+  width: 550px;
+}
+
+.HomeNavItem {
+  color: #bdc0c1;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .TableMainLinks {
   align: center;
   background-color: #47aafe;
@@ -83,12 +129,6 @@ dd {
 }
 .TableMainLinks td {
   background-color: #000000;
-  color: #bdc0c1;
-  font-size: 16px;
-  font-weight: bold;
-  padding: 5px;
-  text-align: center;
-  white-space: nowrap;
 }
 .TableMainLinks a {
   color: #bdc0c1;
@@ -742,4 +782,3 @@ INPUT.Button {
     background: #D4D0C8;
     color: #000000;
 }
-

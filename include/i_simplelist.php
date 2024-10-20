@@ -1,94 +1,88 @@
 <?php
+class SimpleList
+{
+    private $cr_Count; // Count of items
+    private $cr_arrSimpleList = []; // Array to hold the list
 
-  class SimpleList
+    // Constructor (equivalent to Class_Initialize in VBScript)
+    public function __construct()
+    {
+        $this->cr_Count = 0;
+        $this->cr_arrSimpleList = [];
+    }
 
-    Private cr_Count
-    Private cr_arrSimpleList()
+    // Destructor (equivalent to Class_Terminate in VBScript)
+    public function __destruct()
+    {
+        $this->cr_Count = null;
+        $this->cr_arrSimpleList = [];
+    }
 
+    // Set the count (setter for cr_Count)
+    public function setCount($incr_Count)
+    {
+        $this->cr_Count = $incr_Count;
+    }
 
-    private sub Class_Initialize()
-      Erase cr_arrSimpleList
-      cr_Count = 0
-    end sub
+    // Get the count (getter for cr_Count)
+    public function getCount()
+    {
+        return $this->cr_Count;
+    }
 
+    // Get the list (equivalent to GetList in VBScript)
+    public function getList()
+    {
+        if (is_null($this->cr_Count) || $this->cr_Count <= 0) {
+            $this->cr_Count = 0;
+            $this->cr_arrSimpleList = [];
+        }
+        return $this->cr_arrSimpleList;
+    }
 
-    private sub Class_Terminate()
-      Erase cr_arrSimpleList
-      cr_Count = null
-    end sub
+    // Get a specific item by index (equivalent to GetItem in VBScript)
+    public function getItem($iItemIndex)
+    {
+        $validItem = false;
 
+        if (is_numeric($iItemIndex) && intval($iItemIndex) >= 0 && intval($iItemIndex) < $this->cr_Count) {
+            $validItem = true;
+        }
 
-    Public Property Let Count(ByVal incr_Count)
-      cr_Count = incr_Count
-    End Property
-    Public Property Get Count()
-      Count = cr_Count
-    End Property
+        if ($validItem) {
+            return $this->cr_arrSimpleList[$iItemIndex];
+        } else {
+            return null;
+        }
+    }
 
+    // Add a new item (equivalent to Add in VBScript)
+    public function add($itemIn)
+    {
+        if (is_null($this->cr_Count) || $this->cr_Count < 0) {
+            $this->cr_Count = 1;
+        } else {
+            $this->cr_Count++;
+        }
 
-    Public Default function GetList()
-      if isNull(cr_Count) or cr_Count <= 0 then
-        cr_Count = 0
-        Erase cr_arrSimpleList
-      end if
-      GetList = cr_arrSimpleList
-    end function
+        $this->cr_arrSimpleList[] = $itemIn; // Append item to the array
+    }
 
+    // Delete an item at a specific index (equivalent to Delete in VBScript)
+    public function delete($iIndex)
+    {
+        if ($iIndex >= 0 && $iIndex < $this->cr_Count) {
+            array_splice($this->cr_arrSimpleList, $iIndex, 1); // Remove the item from the array
+            $this->cr_Count--; // Decrease the count
+        }
+    }
 
-    Public function GetItem(ByVal iItemIndex)
-
-      DIM l_bValidItem
-
-      l_bValidItem = false
-
-      On Error Resume Next
-        if isNumeric(iItemIndex) and cInt(iItemIndex) >= 0 and cInt(iItemIndex) <= cr_Count then l_bValidItem = true
-      On Error Goto 0
-
-      if l_bValidItem then
-        if isObject(cr_arrSimpleList(iItemCount)) then
-          set GetItem = cr_arrSimpleList(iItemCount)
-        else
-          GetItem = cr_arrSimpleList(iItemCount)
-        end if
-      else
-        GetItem = null
-      end if
-
-    end function
-
-
-    Public function Add(ByVal itemIn)
-      if isNull(cr_Count) or cr_Count < 0 then
-        cr_Count = 1
-      else
-        cr_Count = cr_Count + 1
-      end if
-      REDIM Preserve cr_arrSimpleList(cr_Count - 1)
-      if isObject(itemIn) then
-        set cr_arrSimpleList(cr_Count - 1) = itemIn
-      else
-        cr_arrSimpleList(cr_Count - 1) = itemIn
-      end if
-    end function
-
-
-    Public function Delete(ByVal iIndex)
-      DIM l_iIndex
-      if iIndex > 0 and iIndex <= uBound(cr_arrSimpleList) then
-        for l_iIndex = iIndex + 1 to uBound(cr_arrSimpleList)
-          cr_arrSimpleList(l_iIndex - 1) = cr_arrSimpleList(l_iIndex)
-        next
-        ReDIM Preserve cr_arrSimpleList(cr_Count - 1)
-      end if
-    end function
-
-
-    Public function Clear()
-      cr_Count = 0
-      Erase cr_arrSimpleList
-    end function
-
-  end class
+    // Clear the list (equivalent to Clear in VBScript)
+    public function clear()
+    {
+        $this->cr_Count = 0;
+        $this->cr_arrSimpleList = [];
+    }
+}
 
 ?>
