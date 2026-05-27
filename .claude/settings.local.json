@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\manwi\\\\Personal\\\\Websites\\\\SeaOfRed\\\\seaofred-php\" -Recurse -Force)",
+      "Bash(Select-Object -First 100)"
+    ]
+  }
+}
